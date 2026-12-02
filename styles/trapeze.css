@@ -4871,3 +4871,95 @@ body.event-modal-open {
     white-space: normal;
   }
 }
+
+
+/* =========================================
+   GIFT VOUCHER BUTTON AND BOOKING MODAL
+========================================= */
+
+/* Gold gift voucher button */
+
+.btn.voucher-trigger {
+  background: linear-gradient(
+    #e8d1a2,
+    #b28b4e
+  );
+
+  color: var(--ink);
+  border: 1px solid var(--gold-deep);
+}
+
+.btn.voucher-trigger:hover,
+.btn.voucher-trigger:focus-visible {
+  background: linear-gradient(
+    #f5e4c2,
+    #d7bb84
+  );
+
+  color: var(--ink);
+}
+
+
+/* Voucher popup */
+
+.voucher-modal-panel {
+  width: min(96vw, 1100px);
+}
+
+.voucher-modal-panel h2 {
+  color: var(--gold);
+  text-align: center;
+}
+
+.voucher-iframe-wrap {
+  width: 100%;
+  padding: 0.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.voucher-iframe {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  height: 65dvh;
+  min-height: 400px;
+  background: #ffffff;
+  border: 0;
+}
+
+.voucher-booking-fallback {
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+.voucher-booking-fallback p {
+  max-width: none;
+  margin-bottom: 0.75rem;
+  color: #f8eee2;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+  .voucher-modal-panel {
+    width: 100%;
+  }
+
+  .voucher-iframe-wrap {
+    padding: 0.25rem;
+  }
+
+  .voucher-iframe {
+    height: 70vh;
+    height: 70dvh;
+    min-height: 400px;
+  }
+
+  .voucher-booking-fallback .btn {
+    width: 100%;
+    min-width: unset;
+  }
+}

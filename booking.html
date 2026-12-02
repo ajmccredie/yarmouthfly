@@ -30,6 +30,43 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    .btn.voucher-trigger {
+      background: linear-gradient(#e8d1a2, #b28b4e);
+      color: #241a17;
+      border: 1px solid #9f7c47;
+    }
+    .btn.voucher-trigger:hover, .btn.voucher-trigger:focus-visible {
+      background: linear-gradient(#f5e4c2, #d7bb84);
+      color: #241a17;
+    }
+    .schedule-plan-modal__panel.voucher-modal-panel {
+      width: min(96vw, 1100px);
+      max-width: 100%;
+    }
+    .voucher-iframe-wrap {
+      box-sizing: border-box;
+      width: 100%;
+      padding: .5rem;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .voucher-iframe {
+      display: block;
+      width: 100%;
+      height: 65vh;
+      height: 65dvh;
+      min-height: 320px;
+      border: 0;
+      background: #fff;
+    }
+    .voucher-booking-fallback { margin: 1.5rem auto; text-align: center; }
+    @media (max-width: 640px) {
+      .schedule-plan-modal__panel.voucher-modal-panel { width: 100%; }
+      .voucher-iframe-wrap { padding: .25rem; }
+    }
+  </style>
 </head>
 
 <body class="bg-star">
@@ -83,7 +120,7 @@
         <br>
         <h3>Class Plan</h3>
         <p>
-          View our current timetables, then use the booking calendar
+          View our timetable, then use the booking calendar
           below to reserve your place.
         </p>
         <p>
@@ -101,24 +138,15 @@
 
 
         <div class="schedule-button-group">
-
-          <button type="button" class="btn schedule-plan-trigger" data-schedule-target="schedule-1-modal"
-            aria-haspopup="dialog" aria-controls="schedule-1-modal">
-            View Early November Timetable
-          </button>
-
-          <button type="button" class="btn schedule-plan-trigger" data-schedule-target="schedule-2-modal"
-            aria-haspopup="dialog" aria-controls="schedule-2-modal">
-            View Late Nov &amp; Dec Timetable
-          </button>
-
           <button type="button" class="btn schedule-plan-trigger" data-schedule-target="schedule-3-modal"
             aria-haspopup="dialog" aria-controls="schedule-3-modal">
             View January Timetable
           </button>
-
+          <button type="button" class="btn schedule-plan-trigger voucher-trigger" data-schedule-target="voucher-modal"
+            aria-haspopup="dialog" aria-controls="voucher-modal">
+            Buy Gift Vouchers
+          </button>
         </div>
-
 
         <iframe class="booking-iframe" src="https://bookwhen.com/flighthouse/iframe" frameborder="0" scrolling="yes"
           seamless="seamless" title="FlightHouse class booking calendar"></iframe>
@@ -237,77 +265,6 @@
 
 
   <!-- ========================================
-     SCHEDULE 1 MODAL
-     Replace schedule_1.png when updating.
-======================================== -->
-
-  <div class="schedule-plan-modal" id="schedule-1-modal" role="dialog" aria-modal="true"
-    aria-labelledby="schedule-1-title" aria-hidden="true">
-
-    <div class="schedule-plan-modal__panel" role="document">
-
-      <button type="button" class="schedule-plan-modal__close" data-schedule-close aria-label="Close timetable">
-        &times;
-      </button>
-
-      <h2 id="schedule-1-title">
-        Early November Timetable
-      </h2>
-
-      <p class="schedule-plan-modal__intro">
-        Choose a suitable session, then close this timetable
-        and book using the calendar below.
-      </p>
-
-      <div class="schedule-plan-modal__image-wrap">
-        <img src="images/schedule_1.png" alt="FlightHouse flying trapeze timetable - Early November 2026"
-          class="schedule-plan-modal__image" loading="lazy">
-      </div>
-
-      <button type="button" class="btn schedule-plan-modal__done" data-schedule-close>
-        Return to Booking
-      </button>
-
-    </div>
-  </div>
-
-
-  <!-- ========================================
-     SCHEDULE 2 MODAL
-     Replace schedule_2.png when updating.
-======================================== -->
-
-  <div class="schedule-plan-modal" id="schedule-2-modal" role="dialog" aria-modal="true"
-    aria-labelledby="schedule-2-title" aria-hidden="true">
-
-    <div class="schedule-plan-modal__panel" role="document">
-
-      <button type="button" class="schedule-plan-modal__close" data-schedule-close aria-label="Close timetable">
-        &times;
-      </button>
-
-      <h2 id="schedule-2-title">
-        Late November &amp; December Timetable
-      </h2>
-
-      <p class="schedule-plan-modal__intro">
-        Choose a suitable session, then close this timetable
-        and book using the calendar below.
-      </p>
-
-      <div class="schedule-plan-modal__image-wrap">
-        <img src="images/schedule_2.png" alt="FlightHouse flying trapeze timetable - Late November and December 2026"
-          class="schedule-plan-modal__image" loading="lazy">
-      </div>
-
-      <button type="button" class="btn schedule-plan-modal__done" data-schedule-close>
-        Return to Booking
-      </button>
-    </div>
-  </div>
-
-
-  <!-- ========================================
      SCHEDULE 3 MODAL
      JANUARY 2027
      Replace schedule_3.png when updating.
@@ -344,6 +301,30 @@
   </div>
 
 
+
+  <!-- GIFT VOUCHER BOOKING MODAL -->
+  <div class="schedule-plan-modal" id="voucher-modal" role="dialog" aria-modal="true"
+    aria-labelledby="voucher-modal-title" aria-hidden="true">
+    <div class="schedule-plan-modal__panel voucher-modal-panel" role="document">
+      <button type="button" class="schedule-plan-modal__close" data-schedule-close
+        aria-label="Close gift voucher booking">&times;</button>
+      <h2 id="voucher-modal-title">Give the Gift of Flight!</h2>
+      <p class="schedule-plan-modal__intro">
+        Give someone an unforgettable experience with a FlightHouse flying trapeze gift voucher.
+        Perfect for Christmas, birthdays and special occasions.
+      </p>
+      <div class="voucher-iframe-wrap">
+        <iframe class="voucher-iframe" src="https://bookwhen.com/flighthouse/iframe/vouchers"
+          title="Purchase FlightHouse flying trapeze gift vouchers" loading="lazy"></iframe>
+      </div>
+      <div class="voucher-booking-fallback">
+        <p>Having trouble viewing our gift vouchers?</p>
+        <a href="https://bookwhen.com/flighthouse/vouchers" target="_blank" rel="noopener noreferrer"
+          class="btn">Open Voucher Shop</a>
+      </div>
+      <button type="button" class="btn schedule-plan-modal__done" data-schedule-close>Return to Booking</button>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner footer-inner-centered">

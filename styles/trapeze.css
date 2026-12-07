@@ -4963,3 +4963,36 @@ body.event-modal-open {
     min-width: unset;
   }
 }
+
+/* ========================================
+   EVENTS SEO CONTENT
+========================================= */
+
+.events-seo-content {
+    max-width: 900px;
+    margin: 3rem auto 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(215, 187, 132, 0.35);
+    text-align: left;
+}
+
+.events-seo-content h2 {
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--gold);
+}
+
+.events-seo-content p {
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+}
+
+.events-seo-content a {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.events-seo-content a:hover {
+    color: #f3e1ba;
+}
